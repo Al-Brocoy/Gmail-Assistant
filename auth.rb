@@ -48,3 +48,10 @@ def authorize
     user_id: user_id, code: code, base_url: REDIRECT_BASE
   )
 end
+
+def gmail_service
+  service = Google::Apis::GmailV1::GmailService.new
+  service.client_options.application_name = "Gmail Assistant"
+  service.authorization = authorize
+  service
+end
