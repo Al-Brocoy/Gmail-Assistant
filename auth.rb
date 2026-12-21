@@ -31,7 +31,7 @@ ensure
   server&.close # always frees port 8080, even on errors
 end
 
-def authorize
+def authorize(user_id="default")
   client_id = Google::Auth::ClientId.from_file(CREDENTIALS_PATH)
   token_store = Google::Auth::Stores::FileTokenStore.new(file: TOKEN_PATH)
   authorizer = Google::Auth::UserAuthorizer.new(client_id, SCOPE, token_store)
@@ -49,9 +49,9 @@ def authorize
   )
 end
 
-def gmail_service
+def gmail_service(user_id="default")
   service = Google::Apis::GmailV1::GmailService.new
   service.client_options.application_name = "Gmail Assistant"
-  service.authorization = authorize
+  service.authorization = authorize(user_id)
   service
 end
