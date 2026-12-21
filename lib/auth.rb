@@ -35,7 +35,6 @@ def authorize(user_id="default")
   client_id = Google::Auth::ClientId.from_file(CREDENTIALS_PATH)
   token_store = Google::Auth::Stores::FileTokenStore.new(file: TOKEN_PATH)
   authorizer = Google::Auth::UserAuthorizer.new(client_id, SCOPE, token_store)
-  user_id = "default"
 
   creds = authorizer.get_credentials(user_id)
   return creds if creds
